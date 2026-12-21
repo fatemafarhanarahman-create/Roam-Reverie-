@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore | Roam & Reverie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">Roam & Reverie</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="index.html#about">About</a>
+        </div>
+    </nav>
+
+    <!-- Explore Header -->
+
+    <section class="explore-header">
+
+        <p class="section-label">YOUR NEXT ADVENTURE STARTS HERE</p>
+
+        <h1>Explore the World</h1>
+
+        <p>Find beautiful destinations and discover new places.</p>
+
+    </section>
+
+    <!-- Search Section -->
+
+    <section class="search-section">
+
+        <input
+            type="text"
+            id="search-input"
+            placeholder="Search destinations..."
+        >
+
+        <button id="search-btn">Search</button>
+
+    </section>
+
+    <!-- Category Filter -->
+
+    <section class="filter-section">
+
+        <button class="filter-btn" data-category="all">All</button>
+        <button class="filter-btn" data-category="beach">Beaches</button>
+        <button class="filter-btn" data-category="mountain">Mountains</button>
+        <button class="filter-btn" data-category="city">Cities</button>
+
+    </section>
+
+    <!-- Destination Results -->
+
+    <section class="results-section">
+
+        <h2>Discover Destinations</h2>
+
+        <div id="destination-container">
+
+            <!-- Destination cards will appear here -->
+
+        </div>
+
+    </section>
+<script src="script.js"></script>
+</body>
+</html>
