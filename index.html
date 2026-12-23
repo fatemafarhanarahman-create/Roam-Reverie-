@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <link rel="stylesheet" 
-    href="style.css">
+    href="css/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Roam & Reverie</title>
@@ -58,28 +58,36 @@
         From peaceful coastlines to magical cities,
         discover places worth dreaming about.
     </p>
+ <div class="destination-container">
 
-    <div class="destination-container">
-
-        <div class="destination-card">
-            <div class="destination-image">Bali</div>
-            <h3>Bali, Indonesia</h3>
-            <p>Tropical escapes and peaceful beaches.</p>
-        </div>
-
-        <div class="destination-card">
-            <div class="destination-image">Switzerland</div>
-            <h3>Switzerland</h3>
-            <p>Mountains, lakes and breathtaking views.</p>
-        </div>
-
-        <div class="destination-card">
-            <div class="destination-image">Italy</div>
-            <h3>Amalfi Coast, Italy</h3>
-            <p>Colourful villages and coastal beauty.</p>
-        </div>
-
+   <div class="destination-card" data-category="beaches nature">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuLBgEG5LBq63otpZz1Bu9T44t4Jk9GgUXWtxZEEeqpw&s=10" alt="Bali">
+        <h3>Bali, Indonesia</h3>
+        <p>Tropical escapes and peaceful beaches.</p>
     </div>
+
+    <div class="destination-card" data-category="mountains nature">
+        <img src="https://ak-d.tripcdn.com/images/1mi1z224x92m04v4c8A46.jpg?proc=resize%2Fm_z%2Cw_375%2Ch_0%3Bformat%2Ff_webp%2C9C2E" alt="Switzerland">
+        <h3>Switzerland</h3>
+        <p>Mountains, lakes and breathtaking views.</p>
+    </div>
+
+    <div class="destination-card" data-category="beaches nature">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRULHUBTTZliia9WK4tzaH1IMdeK7GvwFNFFCKpiNEfCZFDTdwkirN20zB6&s=10" alt="Amalfi Coast">
+        <h3>Amalfi Coast, Italy</h3>
+        <p>Colourful villages and coastal beauty.</p>
+    </div>
+    <div class="destination-card" data-category="historic places">
+        <img src="https://ak-d.tripcdn.com/images/1mi2f224x99hzcau390AF.jpg?proc=resize%2Fm_z%2Cw_375%2Ch_0%3Bformat%2Ff_webp%2C9C2E" alt="Panam City,Bangladesh">
+        <h3>Panam City,Bangladesh</h3>
+        <p> Bengal's rich heritage and the stories of a forgotten capital.</p>
+    </div>
+    <div class="destination-card" data-category="historic places">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0WsY2u81meRq2g0zYHSoFMYkXONsDSv3ad_5ARDNyhDYCs7-cNo6tzCMu&s=10" alt="Sagrada Família,Barcelona,Spain">
+        <h3>Sagrada Família,Barcelona,Spain</h3>
+        <p>Rich history and timeless architectural beauty.</p>
+    </div>
+</div>
 </section>
 <!-- Explore by Category -->
 
@@ -91,23 +99,23 @@
 
     <div class="category-container">
 
-        <div class="category-card">
-            <h3>Mountains</h3>
-        </div>
-
-        <div class="category-card">
-            <h3>Beaches</h3>
-        </div>
-
-        <div class="category-card">
-            <h3>Historic Places</h3>
-        </div>
-
-        <div class="category-card">
-            <h3>Nature</h3>
-        </div>
-
+    <div class="category-card" data-filter="mountains">
+        <h3>Mountains</h3>
     </div>
+
+    <div class="category-card" data-filter="beaches">
+        <h3>Beaches</h3>
+    </div>
+
+    <div class="category-card" data-filter="historic">
+        <h3>Historic Places</h3>
+    </div>
+
+    <div class="category-card" data-filter="nature">
+        <h3>Nature</h3>
+    </div>
+
+</div>
 
 </section>
 <!-- Surprise Me Section -->
@@ -146,12 +154,18 @@
     </p>
 
 </footer>
-</body>
-</html>
+  </nav>
 
 
-   </nav>
-<script src="script.js"></script>
-    
+<!-- Favourites Section -->
+<section class="favourites-section" id="favourites">
+    <h2>My Favourites</h2>
+
+    <div id="favourites-container">
+        <p>You haven't added any favourites yet.</p>
+    </div>
+</section>
+<script src="js/api.js"></script>
+   <script src="js/main.js"></script> 
 </body>
 </html>
