@@ -108,12 +108,27 @@ body {
 .featured,
 .categories,
 .surprise,
-.explore-header,
-.results-section,
+.explore-header {
+    text-align: center;
+    padding: 60px 20px;
+}
 .details-section {
-    padding: 80px 8%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 25px;
     text-align: center;
 }
+.details-section h1 {
+    font-size: 42px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.details-section .intro-text {
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
 
 .featured h2,
 .categories h2,
@@ -131,7 +146,9 @@ body {
 
 /* Destination Cards */
 
-.destination-container,
+.destination-container {
+ text-align: center;
+}
 .category-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -249,59 +266,6 @@ body {
 }
 
 
- /* Mobile Responsive */
-
-@media (max-width: 768px) {
-
-    .navbar {
-        flex-direction: column;
-        gap: 20px;
-        padding: 20px 5%;
-    }
-
-    .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-    }
-
-    .hero {
-        min-height: 550px;
-        padding: 30px 20px;
-    }
-
-    .hero h1 {
-        font-size: 38px;
-    }
-
-    .hero-description {
-        font-size: 15px;
-    }
-
-    .destination-container,
-    .category-container {
-        grid-template-columns: 1fr;
-    }
-
-    .destination-card img {
-        height: 280px;
-    }
-
-    .search-section,
-    .filter-section {
-        flex-wrap: wrap;
-    }
-
-    #search-input {
-        width: 100%;
-    }
-
-    #destination-container {
-        padding: 15px 4%;
-    }
-
-}
-
 /* full-width destination container*/
 #destination-container {
     display: grid;
@@ -356,11 +320,13 @@ body {
 }
 
 .detail-image {
-    width: 100%;
-    max-height: 450px;
+    display: block;
+    width: 75%;
+    max-width: 850px;
+    height: 350px;
     object-fit: cover;
     border-radius: 15px;
-    margin: 20px 0;
+    margin: 25px auto;
 }
 
 .detail-category {
@@ -422,3 +388,55 @@ body {
     color: #777;
     line-height: 1.6;
 }
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 5%;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 550px;
+        padding: 30px 20px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .destination-container,
+    .category-container {
+        grid-template-columns: 1fr;
+    }
+
+    .destination-card img {
+        height: 280px;
+    }
+
+    .search-section,
+    .filter-section {
+        flex-wrap: wrap;
+    }
+
+    #search-input {
+        width: 100%;
+    }
+
+    #destination-container {
+        padding: 15px 4%;
+    }
+
+}        

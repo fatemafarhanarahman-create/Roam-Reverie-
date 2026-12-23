@@ -310,23 +310,28 @@ async function displayDestinationDetails() {
                 ? wikiInfo.extract
                 : "No additional description is available for this destination.";
 
-            detailsContainer.innerHTML = `
-                <p class="section-label">DISCOVER SOMETHING BEAUTIFUL</p>
+           detailsContainer.innerHTML = `
+    <p class="section-label">DISCOVER SOMETHING BEAUTIFUL</p>
 
-                <h1>${onlineInfo.name}</h1>
+    <h1>${onlineInfo.name}</h1>
 
-                ${image ? `<img src="${image}" alt="${onlineInfo.name}" class="detail-image">` : ""}
+    <p class="intro-text">
+        Explore the beauty, stories and interesting facts
+        about your chosen destination.
+    </p>
 
-                <h2>${onlineInfo.country}</h2>
+    ${image ? `<img src="${image}" alt="${onlineInfo.name}" class="detail-image">` : ""}
 
-                <p>Region: ${onlineInfo.region || "Not available"}</p>
+    <h2>${onlineInfo.country}</h2>
 
-                <p>Latitude: ${onlineInfo.latitude}</p>
+    <p>Region: ${onlineInfo.region || "Not available"}</p>
 
-                <p>Longitude: ${onlineInfo.longitude}</p>
+    <p>Latitude: ${onlineInfo.latitude}</p>
 
-                <p>${description}</p>
-            `;
+    <p>Longitude: ${onlineInfo.longitude}</p>
+
+    <p>${description}</p>
+`;
 
         } else {
             const selectedPlace = destinationData.find(function(destination) {
