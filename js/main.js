@@ -29,7 +29,7 @@ const searchInput = document.getElementById("search-input");
 
 if (searchButton && searchInput) {
 
-    searchButton.addEventListener("click", async function() {
+   async function performSearch() {
 
         const searchValue = searchInput.value.trim();
 
@@ -110,10 +110,16 @@ if (searchButton && searchInput) {
 
         }
 
-    });
+    }
 
+searchButton.addEventListener("click", performSearch);
+
+searchInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        performSearch();
+    }
+});
 }
-
    
 // Destination Data
 
@@ -168,7 +174,50 @@ const destinationData = [
         longitude: 135.7681,
         description: "Ancient temples and peaceful streets.",
         image:"https://media.istockphoto.com/id/2225588043/photo/japan-editorial-attractions.jpg?s=612x612&w=0&k=20&c=SPr0EFlSdKSfvs3QPkgVCNGjpdW9URr2nh081gzPzxc="
-    }
+    },
+    {
+    name: "Switzerland",
+    country: "Switzerland",
+    category: "mountain",
+    region: "Swiss Alps",
+    latitude: 46.8182,
+    longitude: 8.2275,
+    description: "Mountains, lakes and breathtaking views.",
+    image: "https://ak-d.tripcdn.com/images/1mi1z224x92m04v4c8A46.jpg?proc=resize%2Fm_z%2Cw_375%2Ch_0%3Bformat%2Ff_webp%2C9C2E"
+},
+
+{
+    name: "Amalfi Coast",
+    country: "Italy",
+    category: "beach",
+    region: "Campania",
+    latitude: 40.6281,
+    longitude: 14.4849,
+    description: "Colourful villages and coastal beauty.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRULHUBTTZliia9WK4tzaH1IMdeK7GvwFNFFCKpiNEfCZFDTdwkirN20zB6&s=10"
+},
+
+{
+    name: "Panam City",
+    country: "Bangladesh",
+    category: "historic places",
+    region: "Sonargaon, Narayanganj",
+    latitude: 23.6525,
+    longitude: 90.5970,
+    description: "Bengal's rich heritage and the stories of a forgotten capital.",
+    image: "https://ak-d.tripcdn.com/images/1mi2f224x99hzcau390AF.jpg?proc=resize%2Fm_z%2Cw_375%2Ch_0%3Bformat%2Ff_webp%2C9C2E"
+},
+
+{
+    name: "Sagrada Família",
+    country: "Spain",
+    category: "historic places",
+    region: "Barcelona, Catalonia",
+    latitude: 41.4036,
+    longitude: 2.1744,
+    description: "Rich history and timeless architectural beauty.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0WsY2u81meRq2g0zYHSoFMYkXONsDSv3ad_5ARDNyhDYCs7-cNo6tzCMu&s=10"
+}
 ];
 // Display Destination Cards
 
