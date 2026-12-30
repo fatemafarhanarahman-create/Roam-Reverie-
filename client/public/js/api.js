@@ -1,4 +1,3 @@
-
 // API Function: Search Destinations
 
 async function searchDestinations(city) {
