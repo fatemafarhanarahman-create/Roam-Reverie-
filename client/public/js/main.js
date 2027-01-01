@@ -1,26 +1,68 @@
-// Surprise Me Feature
+
+ // Surprise Me Feature
 
 const surpriseButton = document.getElementById("surprise-btn");
 
 if (surpriseButton) {
 
-    surpriseButton.addEventListener("click", function() {
+    surpriseButton.addEventListener("click", async function() {
 
-        const randomIndex = Math.floor(Math.random() * destinationData.length);
+        try {
 
-        const randomDestination = destinationData[randomIndex];
+            // Get destinations from backend
+            const response = await fetch("/api/destinations");
 
-        localStorage.setItem("selectedDestination", randomDestination.name);
+            const backendDestinations = response.ok
+                ? await response.json()
+                : [];
 
-        localStorage.removeItem("selectedDestinationInfo");
+            // Combine frontend and backend destinations
+            const allDestinations = [
+                ...destinationData,
+                ...backendDestinations
+            ];
 
-        window.location.href = "details.html";
+            // Remove duplicate destinations
+            const uniqueDestinations = allDestinations.filter(
+                function(place, index, array) {
+                    return array.findIndex(function(item) {
+                        return item.name.toLowerCase() === place.name.toLowerCase();
+                    }) === index;
+                }
+            );
+
+            if (uniqueDestinations.length === 0) {
+                alert("No destinations available!");
+                return;
+            }
+
+            // Select a random destination
+            const randomIndex = Math.floor(
+                Math.random() * uniqueDestinations.length
+            );
+
+            const randomDestination = uniqueDestinations[randomIndex];
+
+            localStorage.setItem(
+                "selectedDestination",
+                randomDestination.name
+            );
+
+            localStorage.removeItem("selectedDestinationInfo");
+
+            window.location.href = "details.html";
+
+        } catch (error) {
+
+            console.error("Surprise Me Error:", error);
+            alert("Could not load a surprise destination.");
+
+        }
 
     });
 
 }
 
-console.log("Javascript is connected!");
 
 // Online Destination Search
 
@@ -598,9 +640,13 @@ function displayFavourites() {
 
                             <p>${description}</p>
 
-                            <button class="remove-favourite" data-name="${place.name}">
-                                Remove
-                            </button>
+                          <button class="details-btn" data-name="${place.name}">
+    View Details
+</button>
+
+<button class="remove-favourite" data-name="${place.name}">
+    Remove
+</button>
 
                         </div>
                     </div>
