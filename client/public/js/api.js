@@ -19,56 +19,140 @@ async function searchDestinations(city) {
 
  // Wikipedia API - Get Destination Information
 
+
+// Wikipedia API - Get Destination Information
+
 async function getWikipediaSummary(placeName, country, region) {
+
     try {
-        const searchQueries = [
-            `${placeName} ${country || ""}`,
-            `${placeName} ${region || ""}`,
-            placeName
-        ];
 
-        for (const searchQuery of searchQueries) {
+        const searchName = region
+            ? `${placeName}, ${region}`
+            : `${placeName}, ${country}`;
 
-            const searchURL = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(searchQuery)}&srlimit=3&format=json&origin=*`;
+        const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(placeName)}`;
 
-            const searchResponse = await fetch(searchURL);
+        const response = await fetch(url);
 
-            if (!searchResponse.ok) {
-                continue;
-            }
+        if (!response.ok) {
+            return null;
+        }
 
-            const searchData = await searchResponse.json();
+        const data = await response.json();
 
-            if (!searchData.query.search.length) {
-                continue;
-            }
+        return {
+            extract: data.extract || "",
+            thumbnail: data.thumbnail || null
+        };
 
-            for (const result of searchData.query.search) {
+    } catch (error) {
 
-                const summaryURL = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(result.title)}`;
+        console.error("Wikipedia API Error:", error);
 
-                const response = await fetch(summaryURL);
+        return null;
 
-                if (!response.ok) {
-                    continue;
-                }
+    }
+}
+
+
+// Curated Travel Destinations
+
+async function searchDestinationsByCategory(category) {
+
+    const destinations = [
+        // Beaches
+        { name: "Bondi Beach", country: "Australia", category: "beaches", wiki: "Bondi Beach" },
+        { name: "Whitehaven Beach", country: "Australia", category: "beaches", wiki: "Whitehaven Beach" },
+        { name: "Waikiki Beach", country: "USA", category: "beaches", wiki: "Waikiki" },
+        { name: "Maya Bay", country: "Thailand", category: "beaches", wiki: "Maya Bay" },
+
+        // Mountains
+        { name: "Mount Everest", country: "Nepal", category: "mountains", wiki: "Mount Everest" },
+        { name: "Mount Fuji", country: "Japan", category: "mountains", wiki: "Mount Fuji" },
+        { name: "Matterhorn", country: "Switzerland", category: "mountains", wiki: "Matterhorn" },
+        { name: "Swiss Alps", country: "Switzerland", category: "mountains", wiki: "Swiss Alps" },
+
+        // Cities
+        { name: "Paris", country: "France", category: "cities", wiki: "Paris" },
+        { name: "Kyoto", country: "Japan", category: "cities", wiki: "Kyoto" },
+        { name: "Rome", country: "Italy", category: "cities", wiki: "Rome" },
+        { name: "Venice", country: "Italy", category: "cities", wiki: "Venice" },
+
+        // Historic Places
+        { name: "Taj Mahal", country: "India", category: "historic places", wiki: "Taj Mahal" },
+        { name: "Petra", country: "Jordan", category: "historic places", wiki: "Petra" },
+        { name: "Machu Picchu", country: "Peru", category: "historic places", wiki: "Machu Picchu" },
+        { name: "Colosseum", country: "Italy", category: "historic places", wiki: "Colosseum" },
+
+        // Nature
+        { name: "Iguazu Falls", country: "Argentina and Brazil", category: "nature", wiki: "Iguazu Falls" },
+        { name: "Banff National Park", country: "Canada", category: "nature", wiki: "Banff National Park" },
+        { name: "Plitvice Lakes", country: "Croatia", category: "nature", wiki: "Plitvice Lakes National Park" },
+        { name: "Amazon Rainforest", country: "South America", category: "nature", wiki: "Amazon rainforest" }
+    ];
+
+    const selectedDestinations =
+        category === "all"
+            ? destinations
+            : destinations.filter(function(place) {
+                return place.category === category.toLowerCase();
+            });
+
+    const results = await Promise.all(
+        selectedDestinations.map(async function(place) {
+
+            try {
+
+                const url =
+                    `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(place.wiki)}`;
+
+                const response = await fetch(url);
+
+                if (!response.ok) return null;
 
                 const data = await response.json();
 
-                if (
-                    data.type !== "disambiguation" &&
-                    data.thumbnail &&
-                    data.thumbnail.source
-                ) {
-                    return data;
-                }
+                if (!data.thumbnail?.source) return null;
+
+                return {
+                    name: place.name,
+                    country: place.country,
+                    category: place.category,
+                    image: data.thumbnail.source,
+                    description: data.extract || "Explore this destination."
+                };
+
+            } catch (error) {
+                console.log("Image loading error:", place.name);
+                return null;
             }
+
+        })
+    );
+
+    return results.filter(function(place) {
+        return place !== null;
+    });
+}
+// Backend API - Get all destinations
+
+async function getBackendDestinations() {
+
+    try {
+        const response = await fetch("/api/destinations");
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch destinations");
         }
 
-        return null;
+        const data = await response.json();
+
+        console.log("Backend destinations:", data);
+
+        return data;
 
     } catch (error) {
-        console.log("Wikipedia API error:", error);
-        return null;
+        console.error("Backend API Error:", error);
+        return [];
     }
 }

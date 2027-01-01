@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Roam & Reverie</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <h1>Roam & Reverie</h1>
+        <h2><u>Admin Panel</u></h2>
+        <a href="explore.html">Back to Explore</a>
+    </header>
+
+    <main class="admin-section">
+
+        <!-- Add or Edit Destination -->
+
+        <section>
+            <h2>Add / Edit Destination</h2>
+
+            <form id="destination-form">
+
+                <label for="name">Destination Name</label>
+                <input type="text" id="name" required>
+
+                <label for="country">Country</label>
+                <input type="text" id="country" required>
+
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="beach">Beach</option>
+                    <option value="mountain">Mountain</option>
+                    <option value="city">City</option>
+                </select>
+
+                <button type="submit" id="submit-btn">Add Destination</button>
+
+                <button type="button" id="cancel-btn" hidden>
+                    Cancel Edit
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </section>
+
+        <!-- Existing Destinations -->
+
+        <section>
+            <h2>Manage Destinations</h2>
+
+            <div id="admin-destination-list">
+                Loading destinations...
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/admin.js"></script>
+
+</body>
+
+</html>

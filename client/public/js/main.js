@@ -238,7 +238,6 @@ if (destinationContainer) {
 
                     <p>${destination.description}</p>
 
-                    <button class="details-btn"
                     
 <button class="details-btn"
     data-name="${destination.name}">
@@ -249,40 +248,61 @@ if (destinationContainer) {
         `;
     });
 }
-// Category Filter
+
+// Category Filter - Online Destinations
 
 const filterButtons = document.querySelectorAll(".filter-btn");
 
 filterButtons.forEach(function(button) {
-    button.addEventListener("click", function() {
+
+    button.addEventListener("click", async function() {
+
         const selectedCategory = button.getAttribute("data-category");
 
-        const filteredDestinations = destinationData.filter(function(destination) {
-            return selectedCategory === "all" ||
-                   destination.category === selectedCategory;
-        });
+        destinationContainer.innerHTML = "<p>Loading destinations...</p>";
+
+        const onlineDestinations =
+            await searchDestinationsByCategory(selectedCategory);
 
         destinationContainer.innerHTML = "";
 
-       filteredDestinations.forEach(function(destination) {
-    destinationContainer.innerHTML += `
-        <div class="destination-card">
-            <img src="${destination.image}" alt="${destination.name}">
+        if (onlineDestinations.length === 0) {
+            destinationContainer.innerHTML =
+                "<p>No destinations found. Please try again.</p>";
+            return;
+        }
 
-            <div class="card-content">
-                <p class="card-category">${destination.category}</p>
-                <h3>${destination.name}, ${destination.country}</h3>
-                <p>${destination.description}</p>
+        onlineDestinations.forEach(function(destination) {
 
-                <button class="details-btn" 
-                data-name="${destination.name}')">
-                    View Details
-                </button>
-            </div>
-        </div>
-    `;
-});
+            destinationContainer.innerHTML += `
+                <div class="destination-card">
+
+                    <img src="${destination.image}"
+                         alt="${destination.name}">
+
+                    <div class="card-content">
+
+                        <p class="card-category">
+                            ${selectedCategory}
+                        </p>
+
+                        <h3>${destination.name}</h3>
+
+                        <p>${destination.description}</p>
+
+                        <button class="details-btn"
+                            data-name="${destination.name}">
+                            View Details
+                        </button>
+
+                    </div>
+                </div>
+            `;
+
+        });
+
     });
+
 });
 // View Destination Details
 
@@ -307,6 +327,7 @@ document.addEventListener("click", function(event) {
 
     if (button) {
         const destinationName = button.dataset.name;
+        console.log("Clicked destination:", destinationName);
 
         if (button.dataset.latitude) {
             const destinationInfo = {
@@ -325,118 +346,167 @@ document.addEventListener("click", function(event) {
 });
 
 
+
 // Display Destination Details
 
 async function displayDestinationDetails() {
+
     const detailsContainer = document.getElementById("destination-details");
 
-    if (detailsContainer) {
-        const selectedName = localStorage.getItem("selectedDestination");
+    // Stop if this is not the Details page
+    if (!detailsContainer) {
+        return;
+    }
 
-        const onlineInfo = JSON.parse(
-            localStorage.getItem("selectedDestinationInfo")
-        );
+    const selectedName = localStorage.getItem("selectedDestination");
 
-        if (onlineInfo) {
-            detailsContainer.innerHTML = "<h1>Loading destination details...</h1>";
+    const onlineInfo = JSON.parse(
+        localStorage.getItem("selectedDestinationInfo")
+    );
 
-            const wikiInfo = await getWikipediaSummary(
+    // Case 1: Online search result
+    if (onlineInfo) {
+
+        detailsContainer.innerHTML = "<h1>Loading destination details...</h1>";
+
+        let wikiInfo = null;
+
+        try {
+            wikiInfo = await getWikipediaSummary(
                 onlineInfo.name,
                 onlineInfo.country,
                 onlineInfo.region
             );
+        } catch (error) {
+            console.error("Wikipedia error:", error);
+        }
 
-            const image = wikiInfo && wikiInfo.thumbnail
-                ? wikiInfo.thumbnail.source
-                : "";
-              onlineInfo.image = image; 
-               localStorage.setItem(
-    "selectedDestinationInfo",
-    JSON.stringify(onlineInfo)
-);
+        const image = wikiInfo && wikiInfo.thumbnail
+            ? wikiInfo.thumbnail.source
+            : "";
 
-            const description = wikiInfo && wikiInfo.extract
-                ? wikiInfo.extract
-                : "No additional description is available for this destination.";
+        const description = wikiInfo && wikiInfo.extract
+            ? wikiInfo.extract
+            : "No additional description is available.";
 
-           detailsContainer.innerHTML = `
-    <p class="section-label">DISCOVER SOMETHING BEAUTIFUL</p>
+        onlineInfo.image = image;
 
-    <h1>${onlineInfo.name}</h1>
+        localStorage.setItem(
+            "selectedDestinationInfo",
+            JSON.stringify(onlineInfo)
+        );
 
-    <p class="intro-text">
-        Explore the beauty, stories and interesting facts
-        about your chosen destination.
-    </p>
+        detailsContainer.innerHTML = `
+            <p class="section-label">DISCOVER SOMETHING BEAUTIFUL</p>
+            <h1>${onlineInfo.name}</h1>
 
-    ${image ? `<img src="${image}" alt="${onlineInfo.name}" class="detail-image">` : ""}
+            <p class="intro-text">
+                Explore the beauty, stories and interesting facts
+                about your chosen destination.
+            </p>
 
-    <h2>${onlineInfo.country}</h2>
+            ${image ? `<img src="${image}" alt="${onlineInfo.name}" class="detail-image">` : ""}
 
-    <p>Region: ${onlineInfo.region || "Not available"}</p>
+            <h2>${onlineInfo.country || "Unknown"}</h2>
+            <p>Region: ${onlineInfo.region || "Not available"}</p>
+            <p>Latitude: ${onlineInfo.latitude || "Not available"}</p>
+            <p>Longitude: ${onlineInfo.longitude || "Not available"}</p>
+            <p>${description}</p>
+        `;
 
-    <p>Latitude: ${onlineInfo.latitude}</p>
+    }
 
-    <p>Longitude: ${onlineInfo.longitude}</p>
+    // Case 2: Curated or Admin Panel destination
+    else {
 
-    <p>${description}</p>
-`;
+        let selectedPlace = null;
 
-        } else {
-            const selectedPlace = destinationData.find(function(destination) {
+        // Check frontend destination data
+        if (typeof destinationData !== "undefined") {
+
+            selectedPlace = destinationData.find(function(destination) {
                 return destination.name === selectedName;
             });
 
-            if (selectedPlace) {
-                detailsContainer.innerHTML = "<h1>Loading destination details...</h1>";
+        }
 
-                const wikiInfo = await getWikipediaSummary(
+        // If not found, check backend
+        if (!selectedPlace) {
+
+            try {
+
+                const response = await fetch("/api/destinations");
+
+                if (!response.ok) {
+                    throw new Error("Failed to load destinations");
+                }
+
+                const backendDestinations = await response.json();
+
+                selectedPlace = backendDestinations.find(function(place) {
+                    return place.name === selectedName;
+                });
+
+            } catch (error) {
+
+                console.error("Backend destination error:", error);
+
+            }
+
+        }
+
+        if (selectedPlace) {
+
+            detailsContainer.innerHTML = "<h1>Loading destination details...</h1>";
+
+            let wikiInfo = null;
+
+            try {
+
+                wikiInfo = await getWikipediaSummary(
                     selectedPlace.name,
-                    selectedPlace.country,
-                    selectedPlace.region
+                    selectedPlace.country
                 );
 
-                const wikiDescription = wikiInfo && wikiInfo.extract
-                    ? wikiInfo.extract
-                    : "";
+            } catch (error) {
 
-                const image = wikiInfo && wikiInfo.thumbnail
-                    ? wikiInfo.thumbnail.source
-                    : selectedPlace.image;
+                console.error("Wikipedia error:", error);
 
-                detailsContainer.innerHTML = `
-                    <p class="section-label">DISCOVER SOMETHING BEAUTIFUL</p>
-
-                    <h1>${selectedPlace.name}</h1>
-
-                    <img src="${image}"
-                         alt="${selectedPlace.name}"
-                         class="detail-image">
-
-                    <h2>${selectedPlace.country}</h2>
-
-                    <p>Category: ${selectedPlace.category}</p>
-
-                    <p>Region: ${selectedPlace.region || "Not available"}</p>
-
-                    <p>Latitude: ${selectedPlace.latitude || "Not available"}</p>
-
-                    <p>Longitude: ${selectedPlace.longitude || "Not available"}</p>
-
-                    <p>${selectedPlace.description}</p>
-
-                    ${wikiDescription ? `<p>${wikiDescription}</p>` : ""}
-                `;
-
-            } else {
-                detailsContainer.innerHTML = "<h1>Destination not found</h1>";
             }
+
+            const image = wikiInfo && wikiInfo.thumbnail
+                ? wikiInfo.thumbnail.source
+                : selectedPlace.image || "";
+
+            const description = wikiInfo && wikiInfo.extract
+                ? wikiInfo.extract
+                : selectedPlace.description || "No additional description is available.";
+
+            detailsContainer.innerHTML = `
+                <p class="section-label">DISCOVER SOMETHING BEAUTIFUL</p>
+
+                <h1>${selectedPlace.name}</h1>
+
+                ${image ? `<img src="${image}" alt="${selectedPlace.name}" class="detail-image">` : ""}
+
+                <h2>${selectedPlace.country || "Unknown"}</h2>
+
+                <p>Category: ${selectedPlace.category || "Not available"}</p>
+
+                <p>${description}</p>
+            `;
+
+        } else {
+
+            detailsContainer.innerHTML = "<h1>Destination not found</h1>";
+
         }
+
     }
+
 }
 
 displayDestinationDetails();
-
 
 
  // Add to Favourites
@@ -596,3 +666,47 @@ categoryCards.forEach(function(category) {
     });
 
 });
+// Display Backend Destinations
+
+async function displayBackendDestinations() {
+
+    const container = document.getElementById("destination-container");
+
+    if (!container) return;
+
+    const destinations = await getBackendDestinations();
+
+    destinations.forEach(function(place) {
+
+        const alreadyExists = Array.from(
+            container.querySelectorAll("h3")
+        ).some(function(heading) {
+            return heading.textContent.includes(place.name);
+        });
+
+        if (!alreadyExists) {
+
+            container.innerHTML += `
+                <div class="destination-card">
+
+                    <div class="card-content">
+
+                        <p class="card-category">${place.category}</p>
+
+                        <h3>${place.name}, ${place.country}</h3>
+
+                        <button class="details-btn"
+                            data-name="${place.name}">
+                            View Details
+                        </button>
+
+                    </div>
+
+                </div>
+            `;
+        }
+
+    });
+}
+
+displayBackendDestinations();
