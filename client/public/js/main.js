@@ -1,4 +1,4 @@
-
+console.log("MAIN JS CONNECTED");
  // Surprise Me Feature
 
 const surpriseButton = document.getElementById("surprise-btn");
@@ -97,6 +97,7 @@ if (searchButton && searchInput) {
             }
 
             const data = await response.json();
+            console.log("API DATA:", data);
 
             destinationContainer.innerHTML = "";
 
@@ -111,6 +112,7 @@ if (searchButton && searchInput) {
             }
 
             // Display search results
+            console.log(data.results);
 
             data.results.forEach(function(destination) {
 
@@ -371,17 +373,21 @@ document.addEventListener("click", function(event) {
     if (button) {
 
         const destinationName = button.dataset.name;
+        console.log("BUTTON DATA:", button.dataset);
 
         console.log("Clicked destination:", destinationName);
 
-        if (button.dataset.country) {
+      if (button.dataset.country) {
 
-            const destinationInfo = {
-                name: destinationName,
-                country: button.dataset.country
-            };
+    const destinationInfo = {
+        name: destinationName,
+        country: button.dataset.country,
+        region: button.dataset.region,
+        latitude: button.dataset.latitude,
+        longitude: button.dataset.longitude
+    };
 
-            viewDetails(destinationName, destinationInfo);
+    viewDetails(destinationName, destinationInfo);
 
         } else {
 
@@ -540,6 +546,11 @@ async function displayDestinationDetails() {
                 <h2>${selectedPlace.country || "Unknown"}</h2>
 
                 <p>Category: ${selectedPlace.category || "Not available"}</p>
+                <p>Region: ${selectedPlace.region || "Not available"}</p>
+
+<p>Latitude: ${selectedPlace.latitude ?? "Not available"}</p>
+
+<p>Longitude: ${selectedPlace.longitude ?? "Not available"}</p>
 
                 <p>${description}</p>
             `;

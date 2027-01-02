@@ -6,31 +6,41 @@ let destinations = [
         id: 1,
         name: "Bali",
         country: "Indonesia",
-        category: "beach"
+        category: "beach",
+         latitude: "-8.4095",
+         longitude: "115.1889"
     },
     {
         id: 2,
         name: "Swiss Alps",
         country: "Switzerland",
-        category: "mountain"
+        category: "mountain",
+         latitude: "46.8182",
+        longitude: "8.2275"
     },
     {
         id: 3,
         name: "Paris",
         country: "France",
-        category: "city"
+        category: "city",
+        latitude: "48.8566",
+        longitude: "2.3522"
     },
     {
         id: 4,
         name: "Santorini",
         country: "Greece",
-        category: "beach"
+        category: "beach",
+         latitude: "36.3932",
+        longitude: "25.4615"
     },
     {
         id: 5,
         name: "Kyoto",
         country: "Japan",
-        category: "city"
+        category: "city",
+        latitude: "35.0116",
+        longitude: "135.7681"
     }
 ];
 
@@ -58,12 +68,15 @@ function getDestinationById(req, res) {
 
 // Add a new destination
 function addDestination(req, res) {
-    const newDestination = {
-        id: Date.now(),
-        name: req.body.name,
-        country: req.body.country,
-        category: req.body.category
-    };
+   const newDestination = {
+    id: Date.now(),
+    name: req.body.name,
+    country: req.body.country,
+    category: req.body.category,
+    region: req.body.region,
+    latitude: req.body.latitude,
+    longitude: req.body.longitude
+};
 
     destinations.push(newDestination);
 
@@ -87,6 +100,10 @@ function updateDestination(req, res) {
     destination.name = req.body.name || destination.name;
     destination.country = req.body.country || destination.country;
     destination.category = req.body.category || destination.category;
+    destination.region = req.body.region ?? destination.region;
+    destination.latitude = req.body.latitude ?? destination.latitude;
+    destination.longitude = req.body.longitude ?? destination.longitude;
+
 
     res.json(destination);
 }
