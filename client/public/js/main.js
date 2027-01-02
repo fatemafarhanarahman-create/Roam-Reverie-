@@ -332,11 +332,11 @@ filterButtons.forEach(function(button) {
 
                         <p>${destination.description}</p>
 
-                        <button class="details-btn"
-                            data-name="${destination.name}">
-                            View Details
-                        </button>
-
+                       <button class="details-btn"
+    data-name="${destination.name}"
+    data-country="${destination.country}">
+    View Details
+</button>
                     </div>
                 </div>
             `;
@@ -365,26 +365,32 @@ function viewDetails(destinationName, destinationInfo = null) {
 // View Details Button Click Event
 
 document.addEventListener("click", function(event) {
+
     const button = event.target.closest(".details-btn");
 
     if (button) {
+
         const destinationName = button.dataset.name;
+
         console.log("Clicked destination:", destinationName);
 
-        if (button.dataset.latitude) {
+        if (button.dataset.country) {
+
             const destinationInfo = {
                 name: destinationName,
-                country: button.dataset.country,
-                region: button.dataset.region,
-                latitude: button.dataset.latitude,
-                longitude: button.dataset.longitude
+                country: button.dataset.country
             };
 
             viewDetails(destinationName, destinationInfo);
+
         } else {
+
             viewDetails(destinationName);
+
         }
+
     }
+
 });
 
 
